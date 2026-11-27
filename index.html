@@ -141,12 +141,12 @@ body::before{background:#062f24}
 <div class="acts" style="justify-content:flex-end;margin-top:10px"><button onclick="di.close()">Tutup</button><button onclick="impGo('replace')">Ganti semua data</button><button class="p" onclick="impGo('merge')">Tambah / perbarui</button></div></dialog>
 <dialog class="dlg ui" id="dq"><h3 id="dqt"></h3><p id="dqm" style="white-space:pre-wrap;margin:0 0 8px"></p><input id="dqi" style="margin:4px 0 8px"><div class="acts" style="justify-content:flex-end"><button id="dqc">Batal</button><button class="p" id="dqo">OK</button></div></dialog>
 <div id="toast"></div>
-<dialog class="dlg ui" id="dc"><h3>Database Online (Google Sheets)</h3>
-<p class="mut" style="margin:0 0 8px">Hubungkan aplikasi ke Google Sheets milik sekolah agar data tersimpan online dan sama di semua perangkat. Pengaturan ini cukup dilakukan sekali per perangkat.</p>
-<ol class="mut" style="padding-left:18px;margin:0 0 10px;line-height:1.5"><li>Buka <b>script.google.com</b> &gt; <b>Proyek baru</b> (boleh juga dari Google Sheet: Ekstensi &gt; Apps Script).</li><li>Klik tombol di bawah untuk menyalin kode, hapus isi editor, tempel, lalu <b>ganti KUNCI</b> dengan kata sandi Anda dan simpan.</li><li><b>Terapkan &gt; Deployment baru &gt; Aplikasi web</b>. Jalankan sebagai: <b>Saya</b>. Akses: <b>Siapa saja</b>. Izinkan akses.</li><li>Salin URL berakhiran <b>/exec</b> ke kolom di bawah, isi kunci yang sama, lalu Hubungkan. Google Sheet database dibuat otomatis.</li></ol><p class="mut" style="margin:0 0 8px;font-size:12px">Setelah kode diubah: Terapkan &gt; Kelola deployment &gt; ikon pensil &gt; Versi: Versi baru &gt; Terapkan (URL tetap sama).</p>
-<button class="sm2" onclick="cloudCopy()">Salin kode Apps Script</button> <button class="sm2" onclick="cloudLink()">Salin tautan pengaturan (untuk perangkat lain)</button>
-<label>URL Aplikasi Web (berakhiran /exec)</label><input id="cu" placeholder="https://script.google.com/macros/s/.../exec">
-<label>Kunci</label><input id="ck" type="password" autocomplete="off" placeholder="Kunci yang sama dengan di skrip">
+<dialog class="dlg ui" id="dc"><h3>Database Online</h3>
+<p class="mut" style="margin:0 0 8px">Data disimpan otomatis ke Google Sheet sekolah. Setelah pengaturan ini <b>cukup login</b>: aplikasi tersambung sendiri dan menyimpan otomatis. Kunci akses memakai kata sandi login, jadi tidak ada lagi yang perlu diketik.</p>
+<ol class="mut" style="padding-left:18px;margin:0 0 8px;line-height:1.5"><li>Buka <b>script.google.com</b> &gt; <b>Proyek baru</b>, hapus isinya, lalu tempel kode (tombol di bawah). Kunci di dalam kode sudah sama dengan kata sandi login.</li><li><b>Terapkan &gt; Deployment baru &gt; Aplikasi web</b>. Jalankan sebagai <b>Saya</b>, akses <b>Siapa saja</b>. Jika muncul peringatan Google: <b>Lanjutan &gt; Buka (tidak aman) &gt; Izinkan</b>.</li><li>Tempel URL berakhiran <b>/exec</b> di bawah, lalu <b>Hubungkan</b>. Selesai.</li></ol>
+<p class="mut" style="margin:0 0 8px;font-size:12px">Admin: agar semua perangkat tersambung tanpa menempel URL, isi baris <code>var CLOUD_URL=''</code> di index.html dengan URL tadi.</p>
+<button class="sm2" onclick="cloudCopy()">Salin kode Apps Script</button> <button class="sm2" onclick="cloudLink()">Salin tautan untuk perangkat lain</button>
+<label>URL Aplikasi Web (berakhiran /exec)</label><input id="cu" placeholder="https://script.google.com/macros/s/.../exec"><input id="ck" type="hidden">
 <label style="display:flex;gap:8px;align-items:center;margin:10px 0 4px;color:var(--tx)"><input type="checkbox" id="cauto" onchange="setAuto(this.checked)" style="width:auto"> Simpan otomatis setelah setiap perubahan (jeda sekitar 3 detik)</label>
 <p class="mut" id="cm" style="min-height:20px"></p>
 <div class="acts" style="justify-content:flex-end"><button onclick="$('dc').close()">Tutup</button><button onclick="cloudDisconnect()">Putuskan</button><button class="p" onclick="cloudConnect()">Hubungkan</button></div></dialog>
@@ -157,14 +157,15 @@ body::before{background:#062f24}
  * Cara pasang (sekali saja):
  * 1. Buka script.google.com > Proyek baru. (Boleh juga dari Google Sheet: Ekstensi > Apps Script.)
  * 2. Hapus isi default, tempel seluruh kode ini.
- * 3. Ganti KUNCI di bawah dengan kata sandi buatan Anda sendiri, lalu simpan.
- * 4. Klik Terapkan > Deployment baru > jenis "Aplikasi web".
+ * 3. Klik Terapkan > Deployment baru > jenis "Aplikasi web".
  *    Jalankan sebagai: Saya. Yang memiliki akses: Siapa saja. Klik Terapkan dan izinkan akses.
- * 5. Salin URL aplikasi web (berakhiran /exec) ke menu "Database" di aplikasi, isi KUNCI yang sama.
+ *    (Jika muncul peringatan Google: Lanjutan > Buka ... (tidak aman) > Izinkan.)
+ * 4. Salin URL aplikasi web (berakhiran /exec) ke menu "Database" di aplikasi. Selesai.
+ * Kunci akses = kata sandi login aplikasi, jadi tidak perlu mengetik kunci apa pun.
  * Google Sheet database dibuat otomatis (jika skrip tidak menempel pada Sheet) dan tautannya ditampilkan di aplikasi.
  * Jika kode ini diubah: Terapkan > Kelola deployment > ikon pensil > Versi: Versi baru > Terapkan (URL tetap sama).
  */
-var KUNCI = 'GANTI_KUNCI_RAHASIA_ANDA';
+var KUNCI = '@Smkn1155';   // sama dengan kata sandi login aplikasi (jangan diubah kecuali kata sandi login juga diubah)
 var CHUNK = 45000, NCH = 6;
 
 function out_(o) { return ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON); }
@@ -191,8 +192,8 @@ function doGet() { return out_({ ok: true, info: 'Buku Induk Digital SMKN 55 Jak
 function doPost(e) {
   try {
     var p = JSON.parse(e.postData.contents);
-    if (!KUNCI || KUNCI === 'GANTI_KUNCI_RAHASIA_ANDA' || p.key !== KUNCI)
-      return out_({ ok: false, code: 'unauthorized', error: 'Kunci salah, atau KUNCI di skrip belum diganti.' });
+    if (!KUNCI || p.key !== KUNCI)
+      return out_({ ok: false, code: 'unauthorized', error: 'Kunci ditolak: pastikan KUNCI di skrip sama dengan kata sandi login aplikasi.' });
     var lock = LockService.getScriptLock(); lock.waitLock(25000);
     try { return out_(handle_(p)); } finally { lock.releaseLock(); }
   } catch (err) { return out_({ ok: false, code: 'error', error: String(err && err.message || err) }); }
@@ -477,7 +478,7 @@ function pDl(){var m={};D.students.forEach(function(s){var k=s.kelas||'';m[k]=(m
  +'<div class=pn><h3>Data mentah (opsional)</h3><div class=acts><button class=sm2 data-dl="db|xlsx|">Database Excel</button><button class=sm2 data-dl="db|csv|">CSV</button><button class=sm2 data-dl="db|json|">JSON cadangan</button></div></div></div>'}
 /* ---------- kelas ---------- */
 function kelasTP(){var o=(D.kelasList||[]).slice();D.students.forEach(function(s){var k=s.kelas||'';if(inTP(s,tp)&&o.indexOf(k)<0)o.push(k)});return o}
-function kBar(){var ks=kelasTP();return '<div class="tpb kb2 ui">'+ks.map(function(k){var n=D.students.filter(function(s){return inTP(s,tp)&&(s.kelas||'')==k}).length;return '<button class="'+(ktab==k?'on':'')+'" data-k="'+esc(k)+'" onclick="setK(this.getAttribute(\'data-k\'))">'+esc(k||'(tanpa kelas)')+' <small>('+n+')</small></button>'}).join('')+'<button onclick="addKelas()">+ Kelas</button><button onclick="renameKelas()">✎ Ubah nama kelas</button></div>'}
+function kBar(){var ks=kelasTP();return '<div class="tpb kb2 ui">'+ks.map(function(k){var n=D.students.filter(function(s){return inTP(s,tp)&&(s.kelas||'')==k}).length;return '<button class="'+(ktab==k?'on':'')+'" data-k="'+esc(k)+'" onclick="setK(this.getAttribute(\'data-k\'))">'+esc(k||'(tanpa kelas)')+' <small>('+n+')</small></button>'}).join('')+'<button onclick="addKelas()">+ Kelas</button><button onclick="renameKelas()">✎ Ubah nama kelas</button><button onclick="hapusKelas()">\uD83D\uDDD1 Hapus kelas</button></div>'}
 function renameKelas(){var old=ktab||'';var n=(prompt('Ubah nama kelas '+(old||'(tanpa kelas)')+' menjadi:',old)||'').trim().toUpperCase();if(!n||n==old)return;
  if((kelasTP().indexOf(n)>-1||(D.kelasList||[]).indexOf(n)>-1)&&!confirm('Kelas '+n+' sudah ada. Gabungkan siswa kelas '+(old||'(tanpa kelas)')+' ke kelas tersebut?'))return;
  D.students.forEach(function(s){if((s.kelas||'')==old){s.kelas=n;markDirty(s.id)}});
@@ -518,7 +519,7 @@ function connectOnline(){if(DBH||CONN)return;CONN=true;updSt();
   DBH.doc('meta/app').onSnapshot(applyMeta,er);updSt()}).catch(function(){CONN=false;updSt()})}
 function retry(fn,n){n=n||0;return fn().catch(function(e){var c=e&&e.code;if(n<4&&(c=='resource_exhausted'||c=='unavailable'))return new Promise(function(r){setTimeout(r,700*(n+1)+Math.random()*400)}).then(function(){return retry(fn,n+1)});throw e})}
 async function saveOnline(){
- if(!DBH){if(window.claude&&window.claude.use)toast('Belum tersambung ke database online. Pastikan Anda sudah masuk di claude.ai.');else if(CLOUD&&CLOUD.url){toast('Menghubungkan ulang ke database online\u2026');connectGas(CLOUD).then(function(){saveOnline()}).catch(function(e){toast('Gagal terhubung ke database online: '+((e&&e.message)||e)+' Data tetap aman di perangkat ini.')})}else toast('Belum tersambung ke database online, jadi data baru tersimpan di perangkat ini saja. Klik tombol Database di atas untuk menghubungkan (cukup sekali).');return}
+ if(!DBH){if(window.claude&&window.claude.use)toast('Belum tersambung ke database online. Pastikan Anda sudah masuk di claude.ai.');else if(cloudCfg()){toast('Menghubungkan ulang ke database online\u2026');connectGas(cloudCfg()).then(function(){saveOnline()}).catch(function(e){toast('Gagal terhubung ke database online: '+((e&&e.message)||e)+' Data tetap aman di perangkat ini.')})}else toast('Belum tersambung ke database online, jadi data baru tersimpan di perangkat ini saja. Klik tombol Database di atas untuk menghubungkan (cukup sekali).');return}
  if(RO){toast('Akun Anda hanya memiliki akses baca. Minta akses Editor untuk dapat menyimpan.');return}
  if(SAVING)return;if(DBH.kind=='gas')return saveGas();var ids=Object.keys(D.dirty).filter(function(k){return k!='__meta'}),dels=Object.keys(D.del||{}),meta=!!D.dirty.__meta,total=ids.length+dels.length+(meta?1:0),done=0;
  if(!total){updSt();return}
@@ -578,9 +579,11 @@ function pDl(){var m={};D.students.forEach(function(s){var k=s.kelas||'';m[k]=(m
  +'<div class=pn><h3>4. Rekap jumlah siswa (Dashboard)</h3><div class=acts><button class=p data-dl="rekap|pdf">PDF</button><button data-dl="rekap|xlsx">Excel</button></div></div>'
  +'<div class=pn><h3>5. Database lengkap</h3><div class=acts><button class=sm2 data-dl="db|xlsx|">Excel</button><button class=sm2 data-dl="db|csv|">CSV</button><button class=sm2 data-dl="db|json|">JSON (cadangan)</button></div></div></div>'}
 /* ---------- database online lewat Google Sheets (untuk GitHub Pages / di luar claude.ai) ---------- */
+var CLOUD_URL='';
+var SKEY='';try{SKEY=sessionStorage.getItem('bi55key')||''}catch(e){}
 var CLOUD=null;try{CLOUD=JSON.parse(localStorage.getItem('bi55-cloud')||'null')}catch(e){}
 var GAS={map:{},meta:null,t:0,timer:null};
-(function(){try{var m=/[#&]cfg=([^&]+)/.exec(location.hash||'');if(m){var c=JSON.parse(decodeURIComponent(escape(atob(decodeURIComponent(m[1])))));if(c&&c.url&&c.key){CLOUD={url:c.url,key:c.key};localStorage.setItem('bi55-cloud',JSON.stringify(CLOUD));setTimeout(function(){toast('Pengaturan database online diterapkan di perangkat ini.')},600)}try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}}}catch(e){}})();
+(function(){try{var m=/[#&]cfg=([^&]+)/.exec(location.hash||'');if(m){var c=JSON.parse(decodeURIComponent(escape(atob(decodeURIComponent(m[1])))));if(c&&c.url){CLOUD={url:c.url};localStorage.setItem('bi55-cloud',JSON.stringify(CLOUD));setTimeout(function(){toast('Pengaturan database online diterapkan di perangkat ini.')},600)}try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}}}catch(e){}})();
 function gasCall(url,key,payload){payload.key=key;return fetch(url,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(payload)}).then(function(r){if(!r.ok)throw {code:'http_'+r.status,message:'Server membalas status '+r.status};return r.json()}).then(function(j){if(!j||j.ok===false)throw {code:(j&&j.code)||'error',message:(j&&j.error)||'Respon tidak valid dari server'};return j}).catch(function(e){if(e&&e.message&&e.code)throw e;throw {code:'network',message:'Tidak dapat menjangkau server. Periksa koneksi internet dan URL Apps Script.'}})}
 function gasMerge(j,force){var ch=force||(j.students&&j.students.length)||j.meta;(j.students||[]).forEach(function(r){if(r.deleted)delete GAS.map[r.id];else if(r.data)GAS.map[r.id]=r.data});if(j.meta)GAS.meta=j.meta;GAS.t=Math.max(GAS.t,(j.time||0)-5000);if(!ch)return;
  var docs=Object.keys(GAS.map).sort().map(function(id){return{id:id,data:function(){return JSON.parse(JSON.stringify(GAS.map[id]))}}});
@@ -588,7 +591,8 @@ function gasMerge(j,force){var ch=force||(j.students&&j.students.length)||j.meta
 function stopPoll(){if(GAS.timer){clearInterval(GAS.timer);GAS.timer=null}}
 function startPoll(){stopPoll();GAS.timer=setInterval(function(){if(document.hidden||SAVING||!DBH||DBH.kind!='gas')return;gasCall(DBH.cfg.url,DBH.cfg.key,{action:'list',since:GAS.t}).then(function(j){gasMerge(j)}).catch(function(){setSt('Tidak dapat menjangkau server online')})},20000)}
 function connectGas(cfg){CONN=true;updSt();GAS.map={};GAS.meta=null;GAS.t=0;return gasCall(cfg.url,cfg.key,{action:'list',since:0}).then(function(j){DBH={kind:'gas',cfg:cfg};RO=false;GOT=true;CONN=false;gasMerge(j,true);startPoll();updSt()}).catch(function(e){CONN=false;DBH=null;updSt();throw e})}
-function tryCloud(){if(CLOUD&&CLOUD.url){connectGas(CLOUD).catch(function(e){toast('Gagal terhubung ke database online: '+((e&&e.message)||e))})}else updSt()}
+function cloudCfg(){var url=(CLOUD&&CLOUD.url)||CLOUD_URL,key=(CLOUD&&CLOUD.key)||SKEY;return url&&key?{url:url,key:key}:null}
+function tryCloud(){var cf=cloudCfg();if(cf){connectGas(cf).catch(function(e){toast('Gagal terhubung ke database online: '+((e&&e.message)||e))})}else updSt()}
 async function saveGas(){var cfg=DBH.cfg,ids=Object.keys(D.dirty).filter(function(k){return k!='__meta'}),dels=Object.keys(D.del||{}),meta=!!D.dirty.__meta,total=ids.length+dels.length+(meta?1:0),done=0;
  if(!total){updSt();return}SAVING=true;updSt();
  try{
@@ -600,15 +604,15 @@ async function saveGas(){var cfg=DBH.cfg,ids=Object.keys(D.dirty).filter(functio
   ids.forEach(function(id){delete D.dirty[id]});D.synced=1;LASTSAVE=new Date();save();SAVING=false;updSt();
  }catch(e){AUTOFAIL=Date.now();SAVING=false;save();updSt();toast('Penyimpanan online gagal: '+((e&&e.message)||e)+'\nPerubahan tetap aman di perangkat ini; coba tekan Simpan lagi.')}}
 function openCloud(){var c=CLOUD||{};$('cu').value=c.url||'';$('ck').value=c.key||'';$('cm').textContent=DBH?(DBH.kind=='gas'?'Status: terhubung ke Google Sheets.':'Status: terhubung lewat claude.ai (tidak perlu pengaturan).'):'Status: belum terhubung.';$('cauto').checked=AUTO;$('dc').showModal()}
-function cloudConnect(){var u=$('cu').value.trim(),k=$('ck').value.trim();
+function cloudConnect(){var u=$('cu').value.trim();
  if(!/^https:\/\/script\.google\.com\/.+/.test(u)){$('cm').textContent='URL harus diawali https://script.google.com/ dan berakhiran /exec.';return}
- if(!k){$('cm').textContent='Isi kunci yang sama dengan di skrip.';return}
+ var key=(CLOUD&&CLOUD.key)||SKEY;if(!key){$('cm').textContent='Sesi login belum membawa kata sandi. Klik Keluar, login ulang, lalu coba lagi.';return}
  $('cm').textContent='Menghubungkan\u2026';stopPoll();
- gasCall(u,k,{action:'ping'}).then(function(pj){CLOUD={url:u,key:k,sheet:(pj&&pj.sheet)||''};try{localStorage.setItem('bi55-cloud',JSON.stringify(CLOUD))}catch(e){}DBH=null;return connectGas(CLOUD)}).then(function(){$('cm').innerHTML='Berhasil terhubung. Data online sudah dimuat'+(D.dirty&&Object.keys(D.dirty).length?'; perubahan lokal akan terkirim otomatis atau saat Simpan ditekan.':'.')+(CLOUD.sheet?' <a href="'+esc(CLOUD.sheet)+'" target="_blank" rel="noopener">Buka Google Sheet</a>':'')}).catch(function(e){$('cm').textContent='Gagal: '+((e&&e.message)||e)})}
+ gasCall(u,key,{action:'ping'}).then(function(pj){CLOUD={url:u,sheet:(pj&&pj.sheet)||''};try{localStorage.setItem('bi55-cloud',JSON.stringify(CLOUD))}catch(e){}DBH=null;return connectGas(cloudCfg())}).then(function(){$('cm').innerHTML='Berhasil terhubung. Data online sudah dimuat'+(D.dirty&&Object.keys(D.dirty).length?'; perubahan lokal akan terkirim otomatis.':'.')+(CLOUD.sheet?' <a href="'+esc(CLOUD.sheet)+'" target="_blank" rel="noopener">Buka Google Sheet</a>':'')}).catch(function(e){$('cm').textContent='Gagal: '+((e&&e.message)||e)+(e&&e.code=='unauthorized'?' (Perbarui kode di Apps Script dengan Code.gs terbaru, lalu Terapkan versi baru.)':'')})}
 function cloudDisconnect(){stopPoll();CLOUD=null;try{localStorage.removeItem('bi55-cloud')}catch(e){}if(DBH&&DBH.kind=='gas')DBH=null;updSt();$('cm').textContent='Diputuskan. Aplikasi kembali ke mode lokal.'}
 function cloudLink(){if(!CLOUD||!CLOUD.url){$('cm').textContent='Hubungkan dulu, baru tautan pengaturan bisa disalin.';return}
- var t=location.origin+location.pathname+'#cfg='+encodeURIComponent(btoa(unescape(encodeURIComponent(JSON.stringify({url:CLOUD.url,key:CLOUD.key})))));
- var ok=function(){toast('Tautan tersalin. Buka tautan itu di perangkat lain sekali saja; setelahnya langsung terhubung. Jaga kerahasiaannya karena berisi kunci.')};
+ var t=location.origin+location.pathname+'#cfg='+encodeURIComponent(btoa(unescape(encodeURIComponent(JSON.stringify({url:CLOUD.url})))));
+ var ok=function(){toast('Tautan tersalin. Buka di perangkat lain sekali saja; setelah login langsung tersambung.')};
  var fb=function(){var a=document.createElement('textarea');a.value=t;a.style.position='fixed';a.style.opacity='0';document.body.appendChild(a);a.select();try{document.execCommand('copy');ok()}catch(e){toast('Gagal menyalin tautan.')}document.body.removeChild(a)};
  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(ok).catch(fb);else fb()}
 function cloudCopy(){var t=$('gascode').textContent.replace(/^\n/,'');var ok=function(){toast('Kode Apps Script tersalin. Tempel di editor Apps Script.')};
@@ -768,6 +772,14 @@ document.addEventListener('input',function(e){if(e.target&&(e.target.id=='imk'||
 var AUTO=true,AUTOFAIL=0,autoT=null;try{AUTO=localStorage.getItem('bi55-auto')!='0'}catch(e){}
 function setAuto(v){AUTO=!!v;try{localStorage.setItem('bi55-auto',AUTO?'1':'0')}catch(e){}updSt()}
 function schedAuto(){if(!AUTO||!DBH||RO||SAVING||Date.now()-AUTOFAIL<60000)return;clearTimeout(autoT);autoT=setTimeout(function(){if(AUTO&&DBH&&!RO&&!SAVING&&nDirty())saveOnline()},3000)}
+function hapusKelas(){var k=ktab||'';if(!k){toast('Kelompok (tanpa kelas) tidak bisa dihapus. Pindahkan siswanya lewat Ubah nama kelas.');return}
+ var sts=D.students.filter(function(s){return(s.kelas||'')==k}),n=sts.length;
+ var go=function(){if(!D.del)D.del={};sts.forEach(function(s){D.del[s.id]=1;delete D.dirty[s.id]});D.students=D.students.filter(function(s){return(s.kelas||'')!=k});
+  if(D.kelasList){var i=D.kelasList.indexOf(k);if(i>-1)D.kelasList.splice(i,1)}markMeta();
+  var ks=kelasTP();ktab=ks[0]||'';cid=(D.students.filter(function(x){return inTP(x,tp)&&(x.kelas||'')==ktab})[0]||D.students[0]||{}).id||null;save();updSt();render();
+  toast('Kelas '+k+(n?' dan '+n+' siswanya':'')+' dihapus. Di database online, penghapusan ikut tersimpan.')};
+ if(!n){uiAsk({title:'Hapus kelas?',msg:'Hapus kelas '+k+'? Kelas ini belum berisi siswa.',ok:'Hapus kelas'}).then(function(ok){if(ok)go()});return}
+ uiAsk({title:'Hapus kelas beserta siswanya?',msg:'Kelas '+k+' berisi '+n+' siswa. Menghapus kelas ini juga MENGHAPUS data '+n+' siswa tersebut.\n\nUntuk memindahkan siswa ke kelas lain, gunakan Ubah nama kelas lalu gabungkan.\n\nKetik nama kelas ('+k+') untuk melanjutkan:',input:true,def:'',ok:'Hapus kelas & siswa'}).then(function(v){if(v==null)return;if(String(v).trim().toUpperCase()!=k.toUpperCase()){toast('Nama kelas tidak cocok. Penghapusan dibatalkan.');return}go()})}
 /* ---------- login ---------- */
 var HASH="6ac1008a42876078da36c0b10baff37e678bf059132b9d4f4915b57768a34547",fails=0,lockUntil=0,started=false;
 function sha(t){var b=new TextEncoder().encode(t);return crypto.subtle.digest("SHA-256",b).then(function(d){return Array.prototype.map.call(new Uint8Array(d),function(x){return("0"+x.toString(16)).slice(-2)}).join("")})}
@@ -775,8 +787,8 @@ function start(){sec="dash";document.body.classList.remove("locked");if(!started
 function doLogin(e){e.preventDefault();var er=$("le"),now=Date.now();
  if(now<lockUntil){er.textContent="Terlalu banyak percobaan. Coba lagi dalam "+Math.ceil((lockUntil-now)/1000)+" detik.";return false}
  if(!window.crypto||!crypto.subtle){er.textContent="Peramban tidak mendukung login aman. Gunakan peramban versi terbaru.";return false}
- sha("smkn55jkt|"+$("lu").value.trim()+"|"+$("lp").value).then(function(h){
-  if(h===HASH){fails=0;$("lp").value="";er.textContent="";try{sessionStorage.setItem("bi55auth","1")}catch(x){}start()}
+ var pw=$("lp").value;sha("smkn55jkt|"+$("lu").value.trim()+"|"+$("lp").value).then(function(h){
+  if(h===HASH){fails=0;$("lp").value="";er.textContent="";try{sessionStorage.setItem("bi55auth","1");sessionStorage.setItem("bi55key",pw)}catch(x){}SKEY=pw;start()}
   else{fails++;$("lp").value="";if(fails>=5){lockUntil=Date.now()+30000;fails=0;er.textContent="Terlalu banyak percobaan. Tunggu 30 detik."}else er.textContent="Username atau password salah."}});return false}
 function logout(){try{sessionStorage.removeItem("bi55auth")}catch(x){}document.body.classList.add("locked");$("lu").value="";$("lp").value="";$("le").textContent=""}
 document.body.classList.add("locked");
