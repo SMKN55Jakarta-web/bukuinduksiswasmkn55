@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="id"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="author" content="Thias Suprapto">
 <title>Buku Induk Digital SMK Negeri 55 Jakarta</title>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
@@ -122,14 +123,20 @@ body::before{background:#062f24}
 .printing .paper{min-height:0;height:auto;box-shadow:none;margin:0;overflow:visible}
 @media print{.paper,.paper *{-webkit-print-color-adjust:exact;print-color-adjust:exact}.pv{display:block!important}.pv.inl{display:inline-block!important}.paper input,.paper textarea{display:none!important}}
 .mt{width:100%;border-collapse:collapse;font-size:13px}.mt th,.mt td{border-bottom:1px solid var(--bd);padding:4px 6px;text-align:left}.mt select{width:100%;padding:4px}
+.cr{margin:14px 0 0;font-size:12px;color:var(--mut)}.cr2{text-align:center;padding:16px 14px 22px;color:var(--mut);font-size:13px}
+.dash{background:#fff;color:#000;border:1px solid #cfd6d2;border-radius:16px;padding:16px}
+.dash *{color:#000}.dash .cd,.dash .pn{background:#fff;border-color:#d7dedb}.dash .pn th{background:#e2f5ec}.dash .pn tr:hover td{background:#f1f8f4}.dash .bar2{background:#e5e9e7}
+.dash button{background:#fff;border:1px solid #b9c4bf}.dash button.p{background:#0b8a55;border-color:#0b8a55;color:#fff}
+.actbar{position:sticky;bottom:0;z-index:4;background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:10px;display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;box-shadow:0 -4px 16px rgba(0,0,0,.1)}
 .stt{font-size:12px;color:#fff;padding:5px 11px;border-radius:99px;background:rgba(255,255,255,.16);align-self:center}
 .top .acts #svb{background:#f59e0b;color:#1b1200;border-color:#f59e0b;font-weight:700}.top .acts #svb:disabled{opacity:.5;cursor:not-allowed}
 </style></head><body>
-<div id="lg" class="ui"><form class="lgc" onsubmit="return doLogin(event)"><img class="lg" data-logo alt="Logo SMKN 55 Jakarta"><h1>Buku Induk Digital</h1><p>SMK Negeri 55 Jakarta · Masuk untuk melanjutkan</p><label for="lu">Username</label><input id="lu" autocomplete="username" required><label for="lp">Password</label><input id="lp" type="password" autocomplete="current-password" required><div class="er" id="le"></div><button type="submit">Masuk</button></form></div>
+<div id="lg" class="ui"><form class="lgc" onsubmit="return doLogin(event)"><img class="lg" data-logo alt="Logo SMKN 55 Jakarta"><h1>Buku Induk Digital</h1><p>SMK Negeri 55 Jakarta · Masuk untuk melanjutkan</p><label for="lu">Username</label><input id="lu" autocomplete="username" required><label for="lp">Password</label><input id="lp" type="password" autocomplete="current-password" required><div class="er" id="le"></div><button type="submit">Masuk</button><p class="cr">Website ini dibuat oleh Thias Suprapto</p></form></div>
 <div class="top ui"><div class="brand"><img data-logo alt="Logo"><div><b>Buku Induk Digital</b><small>SMK Negeri 55 Jakarta · Bersama Wujudkan Kualitas</small></div></div>
  <div class="tabs" id="tabs"></div>
  <div class="acts"><span id="st" class="stt"></span><button id="svb" class="p" onclick="saveOnline()">Simpan</button><button onclick="openCloud()">Database</button><button onclick="openImp()">Impor Data</button><button onclick="openBak()">Cadangan</button><button class="p" onclick="printNow()">Cetak</button><button onclick="logout()">Keluar</button></div></div>
 <div class="lay" id="lay"><nav class="nav ui" id="nav"></nav><div class="side ui" id="side"></div><div id="main"></div></div>
+<footer class="ui cr2">Website ini dibuat oleh <b>Thias Suprapto</b></footer>
 
 <dialog class="dlg ui" id="di" style="width:min(860px,95vw);max-height:92vh;overflow:auto"><h3>Impor Data Siswa</h3>
 <p class="mut" style="margin:0 0 8px">Unggah <b>satu atau banyak berkas sekaligus</b>: Excel (.xlsx/.xls/.ods), CSV, tabel di Word (.docx), JSON cadangan, atau <b>ZIP</b> berisi berkas-berkas itu. File Excel <i>IV. Lembar Buku Induk Siswa</i> milik tiap siswa dibaca otomatis. Boleh juga tempel langsung dari Excel.</p>
@@ -147,7 +154,7 @@ body::before{background:#062f24}
 <p class="mut" style="margin:0 0 8px;font-size:12px">Admin: agar semua perangkat tersambung tanpa menempel URL, isi baris <code>var CLOUD_URL=''</code> di index.html dengan URL tadi.</p>
 <button class="sm2" onclick="cloudCopy()">Salin kode Apps Script</button> <button class="sm2" onclick="cloudLink()">Salin tautan untuk perangkat lain</button>
 <label>URL Aplikasi Web (berakhiran /exec)</label><input id="cu" placeholder="https://script.google.com/macros/s/.../exec"><input id="ck" type="hidden">
-<label style="display:flex;gap:8px;align-items:center;margin:10px 0 4px;color:var(--tx)"><input type="checkbox" id="cauto" onchange="setAuto(this.checked)" style="width:auto"> Simpan otomatis setelah setiap perubahan (jeda sekitar 3 detik)</label>
+<label style="display:flex;gap:8px;align-items:center;margin:10px 0 4px;color:var(--tx)"><input type="checkbox" id="cauto" onchange="setAuto(this.checked)" style="width:auto"> Simpan otomatis setelah setiap perubahan (sekitar 15 detik setelah berhenti mengetik)</label>
 <p class="mut" id="cm" style="min-height:20px"></p>
 <div class="acts" style="justify-content:flex-end"><button onclick="$('dc').close()">Tutup</button><button onclick="cloudDisconnect()">Putuskan</button><button class="p" onclick="cloudConnect()">Hubungkan</button></div></dialog>
 <script type="text/plain" id="gascode">
@@ -369,18 +376,18 @@ function pDash(){var S=D.students,isL=function(s){return /^l/i.test(s.jk||'')},i
  var kls=grp(function(s){return(s.kelas||'').trim().toUpperCase()}),jur=grp(function(s){return(s.terima_jurusan||'').trim()});
  var mis=function(f){return S.filter(function(s){return !f(s)}).length};
  var card=function(v,l){return '<div class=cd><b>'+v+'</b><span>'+l+'</span></div>'};
- return '<div class=ui><div class=hdr><h2>Dashboard · SMK Negeri 55 Jakarta</h2><div class=acts><button class=p onclick=goNew()>+ Input siswa baru</button><button onclick=openImp()>Impor Data</button><button onclick=goS()>Buka buku induk</button><button onclick=loadSeed()>Muat data bawaan SMKN 55</button></div></div><p class=mut style="margin:0 0 12px">Tahun pelajaran '+esc(D.sch.thn||'-')+' · data dihitung otomatis dari buku induk</p>'
+ return '<div class="ui dash"><div class=hdr><h2>Dashboard · SMK Negeri 55 Jakarta</h2><div class=acts><button class=p onclick=goNew()>+ Input siswa baru</button><button onclick=openImp()>Impor Data</button><button onclick=goS()>Buka buku induk</button><button onclick=loadSeed()>Muat data bawaan SMKN 55</button></div></div><p class=mut style="margin:0 0 12px">Tahun pelajaran '+esc(D.sch.thn||'-')+' · data dihitung otomatis dari buku induk</p>'
  +'<div class=cards>'+card(S.length,'Total peserta didik')+card(L,'Laki-laki ('+pc(L)+'%)')+card(P,'Perempuan ('+pc(P)+'%)')+(N?card(N,'Jenis kelamin belum diisi'):'')+card(kls.filter(function(r){return r[0]!='(belum diisi)'}).length,'Jumlah kelas')+'</div>'
  +'<div class=pn><h3>Perbandingan jenis kelamin</h3><div class=bar2><i style=width:'+pc(L)+'%;background:#2563eb></i><i style=width:'+pc(P)+'%;background:#ec4899></i></div><span class=mut>Biru: laki-laki ('+L+') · Merah muda: perempuan ('+P+')</span></div>'
  +(function(){var mx=Math.max.apply(null,kls.map(function(r){return r[3]}).concat([1]));return '<div class=pn><h3>Komposisi per kelas</h3>'+kls.map(function(r){return '<div class=kb><span>'+esc(r[0])+'</span><div class=bar2><i style=width:'+(r[1]*100/mx)+'%;background:#2563eb></i><i style=width:'+(r[2]*100/mx)+'%;background:#ec4899></i></div><b>'+r[3]+'</b></div>'}).join('')+'</div>'})()+tbl('Jumlah peserta didik per tingkat',grp(function(s){return tkt(s.kelas)}),'Tingkat')+tbl('Jumlah peserta didik per kelas',kls,'Kelas')+tbl('Jumlah peserta didik per jurusan (kompetensi keahlian)',jur,'Jurusan')
  +'<div class=pn><h3>Kelengkapan data</h3><span class=mut>Tanpa NISN: <b>'+mis(function(s){return s.nisn})+'</b> · Tanpa tempat/tanggal lahir: <b>'+mis(function(s){return s.ttl})+'</b> · Tanpa nama ayah/ibu: <b>'+mis(function(s){return s.a_nama||s.i_nama})+'</b> · Tanpa jurusan: <b>'+mis(function(s){return s.terima_jurusan})+'</b> · NISN bukan 10 digit: <b>'+S.filter(function(s){return s.nisn&&!/^\d{10}$/.test(s.nisn)}).length+'</b> · NIS/NISN ganda: <b>'+(function(){var a={},b={},n=0;S.forEach(function(s){if(s.nis){if(a[s.nis]==1)n++;a[s.nis]=(a[s.nis]||0)+1}if(s.nisn){if(b[s.nisn]==1)n++;b[s.nisn]=(b[s.nisn]||0)+1}});return n})()+'</b></span></div></div>'}
 function fld(l,k,t){return '<div'+(t=='t'?' class=full':'')+'><label>'+l+'</label>'+c(k,'','',t)+'</div>'}
 function pInput(){var s=cur();if(!s)return '<div class="pn ui">Belum ada siswa. Klik “+ Tambah siswa” pada daftar di sebelah kiri untuk mulai mengisi.</div>';
- var h='<div class=ui><div class=hdr><h2>Input Data: '+esc(s.nama||'Siswa baru')+'</h2><div class=acts><button class=p onclick=addS()>+ Siswa berikutnya</button><button onclick=goS()>Lihat buku induk</button><button onclick=delS()>Hapus siswa</button></div></div><p class=mut style="margin:0 0 10px">Semua isian tersimpan otomatis. Lihat dan cetak hasilnya pada menu Buku Induk Siswa.</p>';
+ var h='<div class=ui><div class=hdr><h2>Input Data: '+esc(s.nama||'Siswa baru')+'</h2><div class=acts><button class=p onclick=simpanSiswa(0)>\uD83D\uDCBE Simpan siswa</button><button onclick=simpanSiswa(1)>Simpan &amp; siswa baru</button><button onclick=goS()>Lihat buku induk</button><button onclick=delS()>Hapus siswa</button></div></div><p class=mut style="margin:0 0 10px">Ketik data siswa pada formulir di bawah, lalu tekan <b>Simpan siswa</b> bila sudah selesai (atau tunggu simpan otomatis sekitar 15 detik setelah berhenti mengetik). Data juga bisa diimpor lewat tombol Impor Data.</p>';
  h+='<div class=fs><h3>Identitas &amp; Kelas</h3><div class=fm>'+fld('Nama lengkap','nama')+fld('Nomor Induk (NIS)','nis')+fld('NISN','nisn')+fld('Kelas (mis. XII TITL 1)','kelas')+'<div><label>Jenis kelamin</label><select data-p=jk>'+['','Laki-laki','Perempuan'].map(function(o){return '<option'+(s.jk==o?' selected':'')+'>'+o+'</option>'}).join('')+'</select></div>'+fld('Tahun masuk / angkatan (mis. 2023)','masuk')+fld('Nomor urut','nourut')+fld('Kode sekolah','kodesek')+fld('Kode kecamatan','kodekec')+fld('Kode kab / kota','kodekab')+fld('Kode provinsi','kodeprov')+'</div></div>';
  LI.forEach(function(q){h+='<div class=fs><h3>'+q[0]+'. '+q[1]+'</h3><div class=fm>';q[2].forEach(function(x){if(!x[2]){h+='<div class=full><b>'+(x[0]?x[0]+'. ':'')+x[1]+'</b></div>';return}h+=fld((x[0]?x[0]+'. ':'')+(x[1]||'Isian'),x[2],/alamat$/.test(x[2])?'t':'')});h+='</div></div>'});
  h+='<div class=fs><h3>K. Catatan Prestasi</h3><div class=fm>'+fld('Prestasi 1','pr0','t')+fld('Prestasi 2','pr1','t')+fld('Prestasi 3','pr2','t')+'</div></div><div class=fs><h3>L. Lain-lain — Catatan yang Penting</h3><div class=fm>'+fld('Catatan','catatan','t')+'</div></div>';
- h+='<div class=fs><h3>Pas Foto 3×4</h3><div class=fm>'+[0,1,2].map(function(i){var u=get('ph.'+i);return '<div><label>Foto '+(i+1)+'</label>'+(u?'<img class=th src="'+u+'">':'')+'<input type=file accept=image/* data-ph='+i+'></div>'}).join('')+'</div></div></div>';
+ h+='<div class=fs><h3>Pas Foto 3×4</h3><div class=fm>'+[0,1,2].map(function(i){var u=get('ph.'+i);return '<div><label>Foto '+(i+1)+'</label>'+(u?'<img class=th src="'+u+'">':'')+'<input type=file accept=image/* data-ph='+i+'></div>'}).join('')+'</div></div><div class=actbar><button class=p onclick=simpanSiswa(0)>\uD83D\uDCBE Simpan siswa</button><button onclick=simpanSiswa(1)>Simpan &amp; siswa baru</button></div></div>';
  return h}
 /* ---------- render ---------- */
 var SECS=[["dash","📊 Dashboard"],["input","✏️ Input Siswa"],["siswa","📘 Buku Induk Siswa"],["urut","Nomor Urut"],["dl","⬇️ Unduhan"],["pem","Pemeriksaan"],["toc","Daftar Isi"],["sampul","Sampul"]],VW=[["induk","Lembar Induk"],["X","Kelas X"],["XI","Kelas XI"],["XII","Kelas XII"],["lulus","Kelulusan"],["all","Semua halaman"]];
@@ -485,7 +492,7 @@ function renameKelas(){var old=ktab||'';var n=(prompt('Ubah nama kelas '+(old||'
  if(!D.kelasList)D.kelasList=[];var i=D.kelasList.indexOf(old);if(i>-1){if(D.kelasList.indexOf(n)>-1)D.kelasList.splice(i,1);else D.kelasList[i]=n}else if(D.kelasList.indexOf(n)<0)D.kelasList.push(n);
  markMeta();ktab=n;save();render()}
 function addKelas(){var n=(prompt('Nama kelas baru (mis. XII TITL 3):')||'').trim().toUpperCase();if(!n)return;if(!D.kelasList)D.kelasList=[];if(D.kelasList.indexOf(n)<0){D.kelasList.push(n);markMeta()}ktab=n;save();render()}
-function addS(){var s={id:uid(),nama:'',jk:'',kelas:ktab||'',masuk:tp.slice(0,4)};D.students.push(s);cid=s.id;markDirty(s.id);save();render()}
+function addS(){var s={id:uid(),nama:'',jk:'',kelas:ktab||'',masuk:tp.slice(0,4)};D.students.push(s);cid=s.id;save();render()}
 function addInClass(){sec='input';addS()}
 function delS(){var s=cur();if(s&&confirm('Hapus seluruh data '+(s.nama||'siswa ini')+'? Di database online, penghapusan baru berlaku setelah Anda menekan Simpan.')){if(!D.del)D.del={};D.del[s.id]=1;delete D.dirty[s.id];D.students=D.students.filter(function(x){return x.id!=cid});cid=(D.students.filter(function(x){return inTP(x,tp)&&(x.kelas||'')==ktab})[0]||D.students[0]||{}).id||null;save();updSt();render()}}
 function loadSeed(){if(!confirm('Ganti seluruh data siswa dengan '+SEED.length+' data bawaan SMKN 55? Perubahan yang belum disimpan akan hilang.'))return;if(!D.del)D.del={};D.students.forEach(function(s){D.del[s.id]=1});D.students=JSON.parse(JSON.stringify(SEED));D.students.forEach(function(s){delete D.del[s.id];D.dirty[s.id]=1});D.seed1=1;cid=D.students[0].id;save();updSt();render()}
@@ -526,7 +533,7 @@ async function saveOnline(){
  SAVING=true;updSt();
  try{
   if(meta){await retry(function(){return DBH.doc('meta/app').set(JSON.parse(JSON.stringify({sch:D.sch||{},pem:D.pem||{},kelasList:D.kelasList||[]})))});delete D.dirty.__meta;setSt('Menyimpan '+(++done)+'/'+total+'\u2026')}
-  for(var i=0;i<ids.length;i++){var id=ids[i],s=D.students.filter(function(x){return x.id==id})[0];if(s){await retry(function(){return DBH.collection('students').doc(id).set(JSON.parse(JSON.stringify(s)))})}delete D.dirty[id];setSt('Menyimpan '+(++done)+'/'+total+'\u2026')}
+  for(var i=0;i<ids.length;i++){var id=ids[i],s=D.students.filter(function(x){return x.id==id})[0];if(s&&(s.nama||s.nis||s.nisn)){await retry(function(){return DBH.collection('students').doc(id).set(JSON.parse(JSON.stringify(s)))})}delete D.dirty[id];setSt('Menyimpan '+(++done)+'/'+total+'\u2026')}
   for(var j=0;j<dels.length;j++){var did=dels[j];await retry(function(){return DBH.collection('students').doc(did).delete()});delete D.del[did];setSt('Menyimpan '+(++done)+'/'+total+'\u2026')}
   D.synced=1;LASTSAVE=new Date();save();SAVING=false;updSt();
  }catch(e){AUTOFAIL=Date.now();SAVING=false;save();updSt();var c=e&&e.code;toast('Penyimpanan online gagal'+(c?' ('+c+')':'')+': '+((e&&e.message)||e)+'\nPerubahan yang belum tersimpan tetap aman di perangkat ini; coba tekan Simpan lagi.')}
@@ -596,7 +603,7 @@ function tryCloud(){var cf=cloudCfg();if(cf){connectGas(cf).catch(function(e){to
 async function saveGas(){var cfg=DBH.cfg,ids=Object.keys(D.dirty).filter(function(k){return k!='__meta'}),dels=Object.keys(D.del||{}),meta=!!D.dirty.__meta,total=ids.length+dels.length+(meta?1:0),done=0;
  if(!total){updSt();return}SAVING=true;updSt();
  try{
-  var items=ids.map(function(id){return D.students.filter(function(x){return x.id==id})[0]}).filter(Boolean).map(function(s){return JSON.parse(JSON.stringify(s))}),batches=[],cur=[],sz=0;
+  var items=ids.map(function(id){return D.students.filter(function(x){return x.id==id})[0]}).filter(function(s){return s&&(s.nama||s.nis||s.nisn)}).map(function(s){return JSON.parse(JSON.stringify(s))}),batches=[],cur=[],sz=0;
   items.forEach(function(s){var l=JSON.stringify(s).length;if(cur.length&&(sz+l>800000||cur.length>=40)){batches.push(cur);cur=[];sz=0}cur.push(s);sz+=l});if(cur.length)batches.push(cur);
   for(var i=0;i<batches.length;i++){var b=batches[i],r=await gasCall(cfg.url,cfg.key,{action:'save',students:b});b.forEach(function(s){delete D.dirty[s.id];GAS.map[s.id]=s});ids.forEach(function(id){if(!D.students.some(function(x){return x.id==id}))delete D.dirty[id]});done+=b.length;GAS.t=Math.max(GAS.t,(r.time||0)-5000);setSt('Menyimpan '+done+'/'+total+'\u2026')}
   if(dels.length){var r2=await gasCall(cfg.url,cfg.key,{action:'save',deleted:dels});dels.forEach(function(id){delete D.del[id];delete GAS.map[id]});done+=dels.length;GAS.t=Math.max(GAS.t,(r2.time||0)-5000)}
@@ -771,7 +778,7 @@ document.addEventListener('input',function(e){if(e.target&&(e.target.id=='imk'||
 /* ---------- simpan otomatis ---------- */
 var AUTO=true,AUTOFAIL=0,autoT=null;try{AUTO=localStorage.getItem('bi55-auto')!='0'}catch(e){}
 function setAuto(v){AUTO=!!v;try{localStorage.setItem('bi55-auto',AUTO?'1':'0')}catch(e){}updSt()}
-function schedAuto(){if(!AUTO||!DBH||RO||SAVING||Date.now()-AUTOFAIL<60000)return;clearTimeout(autoT);autoT=setTimeout(function(){if(AUTO&&DBH&&!RO&&!SAVING&&nDirty())saveOnline()},3000)}
+function schedAuto(){if(!AUTO||!DBH||RO||SAVING||Date.now()-AUTOFAIL<60000)return;clearTimeout(autoT);autoT=setTimeout(function(){if(AUTO&&DBH&&!RO&&!SAVING&&nDirty())saveOnline()},15000)}
 function hapusKelas(){var k=ktab||'';if(!k){toast('Kelompok (tanpa kelas) tidak bisa dihapus. Pindahkan siswanya lewat Ubah nama kelas.');return}
  var sts=D.students.filter(function(s){return(s.kelas||'')==k}),n=sts.length;
  var go=function(){if(!D.del)D.del={};sts.forEach(function(s){D.del[s.id]=1;delete D.dirty[s.id]});D.students=D.students.filter(function(s){return(s.kelas||'')!=k});
@@ -780,6 +787,15 @@ function hapusKelas(){var k=ktab||'';if(!k){toast('Kelompok (tanpa kelas) tidak 
   toast('Kelas '+k+(n?' dan '+n+' siswanya':'')+' dihapus. Di database online, penghapusan ikut tersimpan.')};
  if(!n){uiAsk({title:'Hapus kelas?',msg:'Hapus kelas '+k+'? Kelas ini belum berisi siswa.',ok:'Hapus kelas'}).then(function(ok){if(ok)go()});return}
  uiAsk({title:'Hapus kelas beserta siswanya?',msg:'Kelas '+k+' berisi '+n+' siswa. Menghapus kelas ini juga MENGHAPUS data '+n+' siswa tersebut.\n\nUntuk memindahkan siswa ke kelas lain, gunakan Ubah nama kelas lalu gabungkan.\n\nKetik nama kelas ('+k+') untuk melanjutkan:',input:true,def:'',ok:'Hapus kelas & siswa'}).then(function(v){if(v==null)return;if(String(v).trim().toUpperCase()!=k.toUpperCase()){toast('Nama kelas tidak cocok. Penghapusan dibatalkan.');return}go()})}
+/* ---------- input manual: Simpan siswa & Enter pindah kolom ---------- */
+function simpanSiswa(next){var s=cur();if(!s)return;if(!(s.nama||s.nis||s.nisn)){toast('Isi minimal nama atau NIS terlebih dahulu.');return}
+ markDirty(s.id);save();var nm=s.nama||'siswa';clearTimeout(autoT);
+ var fin=function(msg){toast(msg);if(next)addS()};
+ var run=function(){return saveOnline().then(function(){fin(nDirty()?'Tersimpan di perangkat ini; pengiriman online belum berhasil, coba tekan Simpan lagi.':'Data '+nm+' tersimpan online.')})};
+ if(DBH&&!RO)run();
+ else if(!DBH&&cloudCfg())connectGas(cloudCfg()).then(run).catch(function(){fin('Data tersimpan di perangkat ini (belum tersambung online).')});
+ else fin('Data tersimpan di perangkat ini'+(RO?' (akun hanya baca).':'. Klik tombol Database agar tersimpan online.'))}
+document.addEventListener('keydown',function(e){var t=e.target;if(e.key!='Enter'||!t||t.tagName!='INPUT'||t.type=='file'||!t.closest||!t.closest('.fs'))return;e.preventDefault();var a=Array.prototype.slice.call(document.querySelectorAll('.fs input[data-p],.fs textarea[data-p],.fs select[data-p]')),i=a.indexOf(t);if(a[i+1])a[i+1].focus()});
 /* ---------- login ---------- */
 var HASH="6ac1008a42876078da36c0b10baff37e678bf059132b9d4f4915b57768a34547",fails=0,lockUntil=0,started=false;
 function sha(t){var b=new TextEncoder().encode(t);return crypto.subtle.digest("SHA-256",b).then(function(d){return Array.prototype.map.call(new Uint8Array(d),function(x){return("0"+x.toString(16)).slice(-2)}).join("")})}
