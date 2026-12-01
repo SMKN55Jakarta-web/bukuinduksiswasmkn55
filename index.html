@@ -370,7 +370,7 @@ function goS(){sec='siswa';render()}
 function goNew(){sec='input';addS()}
 function tkt(k){var m=/^\s*(xii|xi|x)(?![a-z])/i.exec(k||'');return m?m[1].toUpperCase():'(belum diisi)'}
 function pDash(){var S=D.students,isL=function(s){return /^l/i.test(s.jk||'')},isP=function(s){return /^(p|w)/i.test(s.jk||'')},L=S.filter(isL).length,P=S.filter(isP).length,N=S.length-L-P;
- var grp=function(f){var m={};S.forEach(function(s){var k=f(s)||'(belum diisi)';m[k]=m[k]||[0,0,0];if(isL(s))m[k][0]++;else if(isP(s))m[k][1]++;m[k][2]++});return Object.keys(m).sort().map(function(k){return[k,m[k][0],m[k][1],m[k][2]]})};
+ var grp=function(f){var m={};S.forEach(function(s){var k=f(s)||'(belum diisi)';m[k]=m[k]||[0,0,0];if(isL(s))m[k][0]++;else if(isP(s))m[k][1]++;m[k][2]++});return Object.keys(m).sort(kelasCmp).map(function(k){return[k,m[k][0],m[k][1],m[k][2]]})};
  var tbl=function(t,rows,f){return '<div class=pn><h3>'+t+'</h3>'+(rows.length?'<table><tr><th>'+f+'</th><th>Laki-laki</th><th>Perempuan</th><th>Jumlah</th></tr>'+rows.map(function(r){return '<tr><td>'+esc(r[0])+'</td><td>'+r[1]+'</td><td>'+r[2]+'</td><td><b>'+r[3]+'</b></td></tr>'}).join('')+'<tr><td><b>Total</b></td><td><b>'+L+'</b></td><td><b>'+P+'</b></td><td><b>'+S.length+'</b></td></tr></table>':'<span class=mut>Belum ada data.</span>')+'</div>'};
  var pc=function(n){return S.length?Math.round(n*1000/S.length)/10:0};
  var kls=grp(function(s){return(s.kelas||'').trim().toUpperCase()}),jur=grp(function(s){return(s.terima_jurusan||'').trim()});
@@ -392,7 +392,7 @@ function pInput(){var s=cur();if(!s)return '<div class="pn ui">Belum ada siswa. 
 /* ---------- render ---------- */
 var SECS=[["dash","📊 Dashboard"],["input","✏️ Input Siswa"],["siswa","📘 Buku Induk Siswa"],["urut","Nomor Urut"],["dl","⬇️ Unduhan"],["pem","Pemeriksaan"],["toc","Daftar Isi"],["sampul","Sampul"]],VW=[["induk","Lembar Induk"],["X","Kelas X"],["XI","Kelas XI"],["XII","Kelas XII"],["lulus","Kelulusan"],["all","Semua halaman"]];
 function openS(id){cid=id;sec="siswa";render()}
-function render(){
+function render(){if(D&&D.students)sortStudents();
  $("nav").innerHTML=SECS.map(function(x){return"<button class='"+(sec==x[0]?"on":"")+"' onclick=\"sec='"+x[0]+"';render()\">"+x[1]+"</button>"}).join("");
  if(sec=="siswa"||sec=="input"){var c0=cur();if(!c0){var f0=D.students.filter(function(s){return s.nama})[0];if(f0)cid=f0.id}}if(sec=="siswa")fixSel();var ws=sec=="siswa"||sec=="input";$("lay").className="lay"+(ws?"":" one");$("side").hidden=!ws;if(ws)list();
  var h="";if(sec=="dash")h=pDash();else if(sec=="input")h=pInput();else if(sec=="dl")h=pDl();else if(sec=="sampul")h=pCover();else if(sec=="toc")h=pToc();else if(sec=="pem")h=pPem();else if(sec=="urut")h=pUrut();
@@ -429,7 +429,7 @@ function bakShow(){$("tb").value=JSON.stringify(D)}
 function bakCopy(){var t=$("tb");t.select();try{navigator.clipboard.writeText(t.value)}catch(e){document.execCommand("copy")}$("bm").textContent="Tersalin."}
 function bakRestore(){try{var a=JSON.parse($("tb").value);if(!a.sch||!Array.isArray(a.students))throw 0;if(!window._okRs){uiAsk({title:"Pulihkan cadangan?",msg:"Ganti seluruh isi buku induk dengan cadangan ini?",ok:"Pulihkan"}).then(function(ok){if(ok){window._okRs=1;try{bakRestore()}finally{window._okRs=0}}});return}D=a;D.dirty=D.dirty||{};D.del=D.del||{};D.students.forEach(function(s){D.dirty[s.id]=1});D.dirty.__meta=1;cid=D.students.length?D.students[0].id:null;save();updSt();render();$("bm").textContent="Data dipulihkan."}catch(e){$("bm").textContent="Format cadangan tidak valid."}}
 /* ---------- tahun pelajaran ---------- */
-var TPS=['2022/2023','2024/2025','2025/2026'];
+var TPS=['2022/2023','2023/2024','2024/2025','2025/2026'];
 function mY(s){if(s.masuk&&/^\d{4}/.test(String(s.masuk)))return +String(s.masuk).slice(0,4);return 2022}
 function lvlAt(s,t){var d=+t.slice(0,4)-mY(s);return d>=0&&d<=2?['X','XI','XII'][d]:''}
 function inTP(s,t){return mY(s)==+t.slice(0,4)}
@@ -484,7 +484,7 @@ function pDl(){var m={};D.students.forEach(function(s){var k=s.kelas||'';m[k]=(m
  +'<div class=pn><h3>Per siswa</h3><input placeholder="Cari nama, NIS, atau kelas…" oninput="dlf(this.value)" style="margin-bottom:8px"><div id=dlt></div></div>'
  +'<div class=pn><h3>Data mentah (opsional)</h3><div class=acts><button class=sm2 data-dl="db|xlsx|">Database Excel</button><button class=sm2 data-dl="db|csv|">CSV</button><button class=sm2 data-dl="db|json|">JSON cadangan</button></div></div></div>'}
 /* ---------- kelas ---------- */
-function kelasTP(){var o=(D.kelasList||[]).slice();D.students.forEach(function(s){var k=s.kelas||'';if(inTP(s,tp)&&o.indexOf(k)<0)o.push(k)});return o}
+function kelasTP(){var o=(D.kelasList||[]).slice();D.students.forEach(function(s){var k=s.kelas||'';if(inTP(s,tp)&&o.indexOf(k)<0)o.push(k)});return o.sort(kelasCmp)}
 function kBar(){var ks=kelasTP();return '<div class="tpb kb2 ui">'+ks.map(function(k){var n=D.students.filter(function(s){return inTP(s,tp)&&(s.kelas||'')==k}).length;return '<button class="'+(ktab==k?'on':'')+'" data-k="'+esc(k)+'" onclick="setK(this.getAttribute(\'data-k\'))">'+esc(k||'(tanpa kelas)')+' <small>('+n+')</small></button>'}).join('')+'<button onclick="addKelas()">+ Kelas</button><button onclick="renameKelas()">✎ Ubah nama kelas</button><button onclick="hapusKelas()">\uD83D\uDDD1 Hapus kelas</button></div>'}
 function renameKelas(){var old=ktab||'';var n=(prompt('Ubah nama kelas '+(old||'(tanpa kelas)')+' menjadi:',old)||'').trim().toUpperCase();if(!n||n==old)return;
  if((kelasTP().indexOf(n)>-1||(D.kelasList||[]).indexOf(n)>-1)&&!confirm('Kelas '+n+' sudah ada. Gabungkan siswa kelas '+(old||'(tanpa kelas)')+' ke kelas tersebut?'))return;
@@ -564,20 +564,20 @@ function pdfTable(title,sub,head,rows,w,name){if(needP())return;var d=pdfDoc(),M
  top();rows.forEach(function(r){var c=Array.isArray(r)?r:r.c,b=!Array.isArray(r)&&r.bold;if(y+6>286){d.addPage();top()}var x=M;d.setFont('helvetica',b?'bold':'normal');d.setFontSize(8.5);c.forEach(function(v,i){d.text(d.splitTextToSize(String(v==null?'':v),w[i]-3)[0]||'',x+1.5,y+4.2);x+=w[i]});d.setLineWidth(0.1);d.line(M,y+6,M+tot,y+6);y+=6});
  d.setFont('helvetica','normal');d.setFontSize(7);d.setTextColor(120);d.text('Dicetak '+new Date().toLocaleDateString('id-ID')+' - Buku Induk Digital SMK Negeri 55 Jakarta',M,292);d.setTextColor(0);
  return dlSave(name,d.output('arraybuffer'))}
-function urutRows(k){return D.students.filter(function(s){return !k||(s.kelas||'')==k}).map(function(s,i){return[s.nourut||(i+1),s.nis||'',s.nisn||'',s.nama||'',/^l/i.test(s.jk||'')?'L':/^(p|w)/i.test(s.jk||'')?'P':'',s.kelas||'']})}
+function urutRows(k){return D.students.filter(function(s){return !k||(s.kelas||'')==k}).map(function(s,i){return[i+1,s.nis||'',s.nisn||'',s.nama||'',/^l/i.test(s.jk||'')?'L':/^(p|w)/i.test(s.jk||'')?'P':'',s.kelas||'']})}
 function dlUrut(fmt,k){var r=urutRows(k),h=['No. Urut','Nomor Induk','NISN','Nama Peserta Didik','L/P','Kelas'],nm='Nomor_Urut_Peserta_Didik'+(k?'_'+fn(k).replace(/ /g,'_'):'');
  if(fmt=='pdf')return pdfTable('NOMOR URUT PESERTA DIDIK DALAM BUKU INDUK','SMK Negeri 55 Jakarta'+(k?' - Kelas '+k:'')+' - '+r.length+' siswa',h,r,[16,24,26,74,12,34],nm+'.pdf');
  return xlsSave(nm+'.xlsx',[{name:'Nomor Urut',aoa:[h].concat(r),w:[10,14,14,36,6,16]}])}
 function rekapRows(){var S=D.students,isL=function(s){return /^l/i.test(s.jk||'')},isP=function(s){return /^(p|w)/i.test(s.jk||'')};
  function blk(t,key){var m={},ord=[];if(key=='kelas')(D.kelasList||[]).forEach(function(k){m[k]=[0,0,0];ord.push(k)});S.forEach(function(s){var k=(key=='kelas'?(s.kelas||''):(s.terima_jurusan||''))||'(belum diisi)';if(!m[k]){m[k]=[0,0,0];ord.push(k)}if(isL(s))m[k][0]++;else if(isP(s))m[k][1]++;m[k][2]++});
-  var L=S.filter(isL).length,P=S.filter(isP).length,o=[{c:[t,'Laki-laki','Perempuan','Jumlah'],bold:true}];ord.forEach(function(k){o.push([k,m[k][0],m[k][1],m[k][2]])});o.push({c:['Total',L,P,S.length],bold:true});return o}
+  ord.sort(kelasCmp);var L=S.filter(isL).length,P=S.filter(isP).length,o=[{c:[t,'Laki-laki','Perempuan','Jumlah'],bold:true}];ord.forEach(function(k){o.push([k,m[k][0],m[k][1],m[k][2]])});o.push({c:['Total',L,P,S.length],bold:true});return o}
  return blk('PER KELAS','kelas').concat([['','','','']],blk('PER JURUSAN','jur'))}
 function dlRekap(fmt){var r=rekapRows(),nm='Rekap_Jumlah_Peserta_Didik_SMKN55';
  if(fmt=='pdf')return pdfTable('REKAP JUMLAH PESERTA DIDIK','SMK Negeri 55 Jakarta - total '+D.students.length+' siswa',['Kelompok','Laki-laki','Perempuan','Jumlah'],r,[90,30,30,30],nm+'.pdf');
  return xlsSave(nm+'.xlsx',[{name:'Rekap',aoa:r.map(function(x){return Array.isArray(x)?x:x.c}),w:[34,12,12,12]}])}
 function dlRun(a){var t=a[0];if(t=='db')dlDb(a[2]||'',a[1]);else if(t=='pdf')dlPdf(a[1]||'');else if(t=='pdfz')dlPdfZip(a[1]||'');else if(t=='pdfs')dlPdfOne(a[1]);else if(t=='xls')dlDb(a[1]||'','xlsx');else if(t=='xlsz')dlZip(a[1]||'');else if(t=='xlss')dlStu(a[1]);else if(t=='urut'){var e=$('ukel');dlUrut(a[1],e?e.value:'')}else if(t=='rekap')dlRekap(a[1])}
 function dlf(q){q=(q||'').toLowerCase();var el=$('dlt');if(!el)return;el.innerHTML='<table><tr><th>No</th><th>Nama</th><th>Kelas</th><th>NIS</th><th>Unduh</th></tr>'+D.students.map(function(s,i){return[s,i]}).filter(function(x){return !q||(x[0].nama+' '+x[0].nis+' '+x[0].kelas).toLowerCase().indexOf(q)>-1}).map(function(x){var s=x[0];return '<tr><td>'+(x[1]+1)+'</td><td>'+esc(s.nama)+'</td><td>'+esc(s.kelas)+'</td><td>'+esc(s.nis)+'</td><td><button class=sm2 data-dl="pdfs|'+s.id+'">PDF</button> <button class=sm2 data-dl="xlss|'+s.id+'">Excel</button></td></tr>'}).join('')+'</table>'}
-function pDl(){var m={};D.students.forEach(function(s){var k=s.kelas||'';m[k]=(m[k]||0)+1});var ks=(D.kelasList||[]).slice();Object.keys(m).forEach(function(k){if(ks.indexOf(k)<0)ks.push(k)});
+function pDl(){var m={};D.students.forEach(function(s){var k=s.kelas||'';m[k]=(m[k]||0)+1});var ks=(D.kelasList||[]).slice();Object.keys(m).forEach(function(k){if(ks.indexOf(k)<0)ks.push(k)});ks.sort(kelasCmp);
  var rw=function(label,k,n){return '<tr><td>'+esc(label)+'</td><td>'+n+'</td><td><button class=sm2 data-dl="pdf|'+esc(k)+'">PDF</button> <button class=sm2 data-dl="pdfz|'+esc(k)+'">ZIP PDF per siswa</button></td><td><button class=sm2 data-dl="xls|'+esc(k)+'">Excel</button> <button class=sm2 data-dl="xlsz|'+esc(k)+'">ZIP Excel per siswa</button></td></tr>'};
  return '<div class=ui><div class=hdr><h2>Unduhan (PDF &amp; Excel)</h2></div><p class=mut style="margin:0 0 12px">Semua berkas dibuat langsung dari database yang sedang tampil dan diunduh ke perangkat Anda. PDF berukuran A4 siap cetak.</p><p class=mut id=dlm></p>'
  +'<div class=pn><h3>1. Lembar Buku Induk Siswa</h3><table><tr><th>Kelompok</th><th>Siswa</th><th>PDF</th><th>Excel</th></tr>'+rw('Semua siswa','',D.students.length)+ks.map(function(k){return rw(k||'(tanpa kelas)',k,m[k]||0)}).join('')+'</table></div>'
@@ -796,6 +796,13 @@ function simpanSiswa(next){var s=cur();if(!s)return;if(!(s.nama||s.nis||s.nisn))
  else if(!DBH&&cloudCfg())connectGas(cloudCfg()).then(run).catch(function(){fin('Data tersimpan di perangkat ini (belum tersambung online).')});
  else fin('Data tersimpan di perangkat ini'+(RO?' (akun hanya baca).':'. Klik tombol Database agar tersimpan online.'))}
 document.addEventListener('keydown',function(e){var t=e.target;if(e.key!='Enter'||!t||t.tagName!='INPUT'||t.type=='file'||!t.closest||!t.closest('.fs'))return;e.preventDefault();var a=Array.prototype.slice.call(document.querySelectorAll('.fs input[data-p],.fs textarea[data-p],.fs select[data-p]')),i=a.indexOf(t);if(a[i+1])a[i+1].focus()});
+/* ---------- urutan: jurusan TITL > TKR > DKV > TSM, nama A-Z ---------- */
+var JO={TITL:0,TKR:1,DKV:2,TSM:3};
+function jurIdx(s){var u=String(s||'').toUpperCase(),m=/\b(TITL|TKR|DKV|TSM)\b/.exec(u);if(m)return JO[m[1]];if(/LISTRIK/.test(u))return 0;if(/KENDARAAN/.test(u))return 1;if(/KOMUNIKASI/.test(u))return 2;if(/SEPEDA/.test(u))return 3;return 9}
+function kelasCmp(a,b){a=String(a==null?'':a);b=String(b==null?'':b);var ia=jurIdx(a),ib=jurIdx(b);if(ia!=ib)return ia-ib;var to={X:0,XI:1,XII:2},ta=/^\s*(XII|XI|X)\b/i.exec(a),tb=/^\s*(XII|XI|X)\b/i.exec(b);ta=ta?to[ta[1].toUpperCase()]:9;tb=tb?to[tb[1].toUpperCase()]:9;if(ta!=tb)return ta-tb;var na=/(\d+)\s*$/.exec(a),nb=/(\d+)\s*$/.exec(b);na=na?+na[1]:0;nb=nb?+nb[1]:0;if(na!=nb)return na-nb;return a.localeCompare(b,'id')}
+function nameCmp(a,b){var x=String(a||'').trim(),y=String(b||'').trim();if(!x&&!y)return 0;if(!x)return 1;if(!y)return -1;return x.localeCompare(y,'id',{sensitivity:'base'})}
+function sortStudents(){D.students.sort(function(a,b){return kelasCmp(a.kelas||'',b.kelas||'')||nameCmp(a.nama,b.nama)})}
+document.addEventListener('change',function(e){var t=e.target,p=t&&t.getAttribute&&t.getAttribute('data-p');if(p&&/^(nama|kelas)$/.test(p)&&sec!='urut'&&D){sortStudents();if($('li'))listItems()}});
 /* ---------- login ---------- */
 var HASH="6ac1008a42876078da36c0b10baff37e678bf059132b9d4f4915b57768a34547",fails=0,lockUntil=0,started=false;
 function sha(t){var b=new TextEncoder().encode(t);return crypto.subtle.digest("SHA-256",b).then(function(d){return Array.prototype.map.call(new Uint8Array(d),function(x){return("0"+x.toString(16)).slice(-2)}).join("")})}
